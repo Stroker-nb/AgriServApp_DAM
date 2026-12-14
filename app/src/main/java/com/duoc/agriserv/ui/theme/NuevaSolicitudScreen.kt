@@ -34,7 +34,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -120,6 +119,7 @@ fun NuevaSolicitudScreen(
                 },
                 alCerrar = { mostrarSelector = false }
             )
+        }
 
         Column(
             modifier = Modifier
@@ -334,7 +334,7 @@ fun NuevaSolicitudScreen(
             onCerrarSesion = onCerrarSesion
         )
     }
-}}
+}
 
 // Título de un grupo de opciones del formulario
 @Composable

@@ -1,5 +1,6 @@
 package com.duoc.agriserv.remote
 
+import android.util.Log
 import com.duoc.agriserv.model.Imagen
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
@@ -11,7 +12,7 @@ object RetrofitInstance {
     const val URL_INSTANCIA = "https://x8ki-letl-twmt.n7.xano.io"
 
     // Dirección del grupo de API de AgriServ; debe terminar en "/"
-    const val BASE_URL = "$URL_INSTANCIA/api:agriserv/"
+    const val BASE_URL = "$URL_INSTANCIA/api:vkGHE461/"
 
     // Se asigna una vez al iniciar la app (MainActivity); entrega el token de la sesión abierta
     var obtenerToken: () -> String? = { null }
@@ -27,8 +28,18 @@ object RetrofitInstance {
         cadena.proceed(peticion)
     }
 
+    // Deja en Logcat cada petición con su código; si falla, también el mensaje que devolvió Xano
+    private val registrarPeticiones = Interceptor { cadena ->
+        val peticion = cadena.request()
+        val respuesta = cadena.proceed(peticion)
+        val detalle = if (respuesta.isSuccessful) "" else " -> " + respuesta.peekBody(500).string()
+        Log.d("AgriServ", "${peticion.method} ${peticion.url.encodedPath} = ${respuesta.code}$detalle")
+        respuesta
+    }
+
     private val cliente = OkHttpClient.Builder()
         .addInterceptor(agregarToken)
+        .addInterceptor(registrarPeticiones)
         .build()
 
     // Arma un Retrofit contra la dirección indicada (en las pruebas se usa la de MockWebServer)
